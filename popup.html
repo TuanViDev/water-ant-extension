@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>WaterAnt</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>WaterAnt</h1>
+    <p class="subtitle">Tài khoản thành viên</p>
+  </header>
+
+  <section id="loading-section" class="section">
+    <div class="spinner" aria-label="Đang kiểm tra phiên"></div>
+    <p>Đang kiểm tra phiên…</p>
+  </section>
+
+  <section id="login-section" class="section hidden">
+    <form id="login-form" autocomplete="on">
+      <label class="field">
+        <span>Số điện thoại</span>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="09xxxxxxxx" required />
+      </label>
+      <label class="field">
+        <span>Mật khẩu</span>
+        <input id="password" name="password" type="password" placeholder="••••••••" required />
+      </label>
+      <button id="login-btn" type="submit" class="btn btn-primary">Đăng nhập</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="user-section" class="section hidden">
+    <dl class="info">
+      <div class="info-row">
+        <dt>Số điện thoại</dt>
+        <dd id="user-phone">—</dd>
+      </div>
+      <div class="info-row">
+        <dt>Hết hạn</dt>
+        <dd id="user-expired">—</dd>
+      </div>
+      <div class="info-row">
+        <dt>Gói</dt>
+        <dd id="user-level">—</dd>
+      </div>
+    </dl>
+    <button id="logout-btn" type="button" class="btn btn-secondary">Đăng xuất</button>
+  </section>
+
+  <footer class="app-footer">
+    <span id="status-dot" class="dot dot-off" title="Chưa đăng nhập"></span>
+    <span id="status-text">Chưa đăng nhập</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

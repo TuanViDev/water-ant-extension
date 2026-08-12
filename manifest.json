@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "WaterAnt",
+  "version": "2.0.0",
+  "description": "WaterAnt Extension",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WaterAnt"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://water-ant.vercel.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.fireant.vn/*",
+        "http://*.fireant.vn/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "account-interceptor.js"
+      ],
+      "matches": [
+        "https://*.fireant.vn/*",
+        "http://*.fireant.vn/*"
+      ]
+    }
+  ]
+}
